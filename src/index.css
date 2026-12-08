@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@import "@fontsource-variable/dm-sans";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+
+@theme {
+  --color-obsidian: #0B0B0D;
+  --color-ivory: #F8F5EE;
+  --color-earth: #5A3E2B;
+  --color-gold: #D4AF37;
+  --color-green: #1B3D2E;
+  --color-terracotta: #B5523C;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-obsidian);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}

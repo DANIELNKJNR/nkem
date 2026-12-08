@@ -1,0 +1,158 @@
+const sizes = {
+  women: ['XS', 'S', 'M', 'L'],
+  men: ['S', 'M', 'L', 'XL'],
+  unisex: ['S', 'M', 'L', 'XL'],
+}
+
+const palette = {
+  black: { name: 'Black', hex: '#0B0B0D' },
+  ivory: { name: 'Ivory', hex: '#F8F5EE' },
+  earth: { name: 'Earth', hex: '#5A3E2B' },
+  green: { name: 'Deep Green', hex: '#1B3D2E' },
+  terracotta: { name: 'Terracotta', hex: '#B5523C' },
+}
+
+// Fills in the fields most products share, so each entry stays short.
+function product(p) {
+  return {
+    sizes: sizes[p.category],
+    colors: [palette.black, palette.ivory],
+    isNew: false,
+    gallery: [p.image],
+    ...p,
+  }
+}
+
+export const products = [
+  product({
+    id: 'product-001',
+    slug: 'adaeze-wrap-dress',
+    name: 'Adaeze Wrap Dress',
+    category: 'women',
+    price: 6800000,
+    image: '/images/products/women/adaeze-wrap-dress.jpg',
+    gallery: [
+      '/images/products/women/adaeze-wrap-dress.jpg',
+      '/images/products/women/adaeze-wrap-dress-2.jpg',
+    ],
+    description: 'A fluid wrap dress with a tied waist and a hem that moves as you do. Cut from a soft, breathable weave.',
+    colors: [palette.terracotta, palette.black],
+    isNew: true,
+  }),
+  product({
+    id: 'product-002',
+    slug: 'kente-trim-linen-shirt',
+    name: 'Kente-Trim Linen Shirt',
+    category: 'men',
+    price: 4500000,
+    image: '/images/products/men/kente-trim-linen-shirt.jpg',
+    description: 'A relaxed linen shirt finished with a hand-woven trim on the placket and cuffs.',
+    colors: [palette.ivory, palette.green],
+    isNew: true,
+  }),
+  product({
+    id: 'product-003',
+    slug: 'obi-tailored-trousers',
+    name: 'Obi Tailored Trousers',
+    category: 'men',
+    price: 5200000,
+    image: '/images/products/men/obi-tailored-trousers.jpg',
+    description: 'High-waisted, straight-leg trousers with a sharp crease. Made to move from the office to evening.',
+    colors: [palette.black, palette.earth],
+    isNew: true,
+  }),
+  product({
+    id: 'product-004',
+    slug: 'ife-embroidered-jacket',
+    name: 'Ife Embroidered Jacket',
+    category: 'unisex',
+    price: 9500000,
+    image: '/images/products/unisex/ife-embroidered-jacket.jpg',
+    description: 'A structured jacket with embroidery inspired by traditional Yoruba patterns. Worn open or buttoned.',
+    colors: [palette.black, palette.green],
+    isNew: true,
+  }),
+  product({
+    id: 'product-005',
+    slug: 'nneka-pleated-skirt',
+    name: 'Nneka Pleated Skirt',
+    category: 'women',
+    price: 3800000,
+    image: '/images/products/women/nneka-pleated-skirt.jpg',
+    description: 'A midi skirt with fine pleats that hold their shape through the day.',
+    colors: [palette.earth, palette.black],
+  }),
+  product({
+    id: 'product-006',
+    slug: 'zuri-satin-slip-dress',
+    name: 'Zuri Satin Slip Dress',
+    category: 'women',
+    price: 5600000,
+    image: '/images/products/women/zuri-satin-slip-dress.jpg',
+    description: 'A bias-cut slip dress in soft satin, easy to dress up with a blazer or down with sandals.',
+    colors: [palette.green, palette.ivory],
+  }),
+  product({
+    id: 'product-007',
+    slug: 'amara-cropped-blazer',
+    name: 'Amara Cropped Blazer',
+    category: 'women',
+    price: 7400000,
+    image: '/images/products/women/amara-cropped-blazer.jpg',
+    description: 'A cropped, sharply shouldered blazer that works over dresses or high-waisted trousers.',
+    colors: [palette.black, palette.terracotta],
+  }),
+  product({
+    id: 'product-008',
+    slug: 'chidi-bomber-jacket',
+    name: 'Chidi Bomber Jacket',
+    category: 'men',
+    price: 8200000,
+    image: '/images/products/men/chidi-bomber-jacket.jpg',
+    description: 'A lightweight bomber with a patterned lining that shows when you open it.',
+    colors: [palette.black, palette.green],
+  }),
+  product({
+    id: 'product-009',
+    slug: 'emeka-knit-polo',
+    name: 'Emeka Knit Polo',
+    category: 'men',
+    price: 3600000,
+    image: '/images/products/men/emeka-knit-polo.jpg',
+    description: 'A fine-knit polo with a soft collar and a slim, easy fit.',
+    colors: [palette.ivory, palette.earth],
+  }),
+  product({
+    id: 'product-010',
+    slug: 'tunde-linen-shorts',
+    name: 'Tunde Linen Shorts',
+    category: 'men',
+    price: 2900000,
+    image: '/images/products/men/tunde-linen-shorts.jpg',
+    description: 'Tailored linen shorts with a drawstring waist, made for warm days.',
+    colors: [palette.ivory, palette.black],
+  }),
+  product({
+    id: 'product-011',
+    slug: 'ada-oversized-tee',
+    name: 'Ada Oversized Tee',
+    category: 'unisex',
+    price: 2200000,
+    image: '/images/products/unisex/ada-oversized-tee.jpg',
+    description: 'A heavyweight cotton tee with a dropped shoulder and a small embroidered mark.',
+    colors: [palette.black, palette.ivory, palette.terracotta],
+  }),
+  product({
+    id: 'product-012',
+    slug: 'sade-wide-leg-pants',
+    name: 'Sade Wide-Leg Pants',
+    category: 'unisex',
+    price: 4800000,
+    image: '/images/products/unisex/sade-wide-leg-pants.jpg',
+    description: 'Wide-leg pants with an elastic back waist and deep pockets. Comfortable and still sharp.',
+    colors: [palette.earth, palette.black],
+  }),
+]
+
+// The homepage still imports this. It moves behind the service in Stage 7.
+export const newArrivals = products.filter((p) => p.isNew)
