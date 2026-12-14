@@ -8,25 +8,38 @@ import NotFound from '../NotFound/NotFound'
 import { useAsync } from '../../hooks/useAsync'
 import { getProductBySlug, getProducts } from '../../services/api/products'
 import { formatPrice } from '../../utils/format'
+import { useDispatch } from 'react-redux'
+import { addItem } from '../../features/cart/cartSlice'
 
 function ProductView({ product }) {
   const [color, setColor] = useState(product.colors[0].name)
   const [size, setSize] = useState('')
   const [note, setNote] = useState('')
-
+  const dispatch = useDispatch()
+  
   const { data: related } = useAsync(
     () => getProducts({ category: product.category }),
     [product.category],
   )
   const more = (related ?? []).filter((p) => p.id !== product.id).slice(0, 4)
 
-  function handleAdd() {
+    function handleAdd() {
     if (!size) {
       setNote('Please choose a size.')
       return
     }
-    // MOCK: the real cart is built in Stage 5 with Redux Toolkit.
-    setNote(`Selected: ${color}, size ${size}. The cart is built in Stage 5, so nothing was added yet.`)
+    dispatch(
+      addItem({
+        productId: product.id,
+        slug: product.slug,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        color,
+        size,
+      }),
+    )
+    setNote(`Added to your bag: ${product.name}, ${color}, size ${size}.`)
   }
 
   return (
