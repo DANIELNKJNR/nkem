@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { AnimatePresence, motion } from 'motion/react'
 import { useSelector } from 'react-redux'
-import { Search, Heart, ShoppingBag, Menu, X } from 'lucide-react'
+import { Search, Heart, ShoppingBag, Menu, X, User } from 'lucide-react'
 import Logo from '../common/Logo'
+import Button from '../ui/Button'
 import AnnouncementBar from './AnnouncementBar'
+import { useAuth } from '../../features/auth/useAuth'
 import { selectCartCount } from '../../features/cart/cartSlice'
 import { selectWishlistCount } from '../../features/wishlist/wishlistSlice'
 
@@ -28,6 +30,7 @@ function Badge({ count }) {
 export default function Header() {
   const { pathname } = useLocation()
   const isHome = pathname === '/'
+  const { user } = useAuth()
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const cartCount = useSelector(selectCartCount)
@@ -102,6 +105,16 @@ export default function Header() {
               <Search size={20} />
             </button>
             <Link
+              to={user ? '/account' : '/login'}
+              aria-label={user ? 'My account' : 'Log in or sign up'}
+              className="relative transition-colors hover:text-gold"
+            >
+              <User size={20} />
+              {user && (
+                <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-gold" />
+              )}
+            </Link>
+            <Link
               to="/wishlist"
               aria-label={`Wishlist, ${wishCount} items`}
               className="relative hidden transition-colors hover:text-gold md:block"
@@ -149,6 +162,17 @@ export default function Header() {
                 </motion.li>
               ))}
             </ul>
+
+            {!user && (
+              <div className="mt-12 flex flex-wrap gap-4">
+                <Button variant="light" to="/register" onClick={() => setOpen(false)}>
+                  Create account
+                </Button>
+                <Button variant="outline" to="/login" onClick={() => setOpen(false)}>
+                  Log in
+                </Button>
+              </div>
+            )}
           </motion.nav>
         )}
       </AnimatePresence>

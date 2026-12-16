@@ -25,3 +25,33 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+.glyph-bg {
+  position: relative;
+  --glyph-opacity: 0.2;
+}
+
+.glyph-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url("/patterns/glyphs-gold.svg") repeat;
+  background-size: 240px 240px;
+  opacity: var(--glyph-opacity);
+}
+
+/* Slow glyph drift. Moving by exactly one tile makes the loop seamless. */
+@keyframes glyph-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to   { transform: translate3d(calc(var(--tile) * -1), calc(var(--tile) * -1), 0); }
+}
+
+.glyph-drift {
+  animation: glyph-drift var(--drift-time, 60s) linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glyph-drift { animation: none; }
+}
